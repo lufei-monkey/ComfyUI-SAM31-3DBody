@@ -1,0 +1,18 @@
+test_blur_small (__main__.Tests.test_blur_small) ... ok
+test_chunked (__main__.Tests.test_chunked) ... ok
+test_mask_editor_empty (__main__.Tests.test_mask_editor_empty) ... ok
+test_palette (__main__.Tests.test_palette) ... ok
+test_probe_path (__main__.Tests.test_probe_path) ... ok
+test_registration (__main__.Tests.test_registration) ... ok
+test_render (__main__.Tests.test_render) ... ok
+test_track_slots (__main__.Tests.test_track_slots) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.008s
+
+OK
+
+Python compileall: PASS
+JavaScript / MJS node --check: PASS
+Local JS import paths + core script URL resolution: PASS (37 imports)
+Native ComfyUI/CUDA, PyAV media decoding and browser UI: NOT TESTED
