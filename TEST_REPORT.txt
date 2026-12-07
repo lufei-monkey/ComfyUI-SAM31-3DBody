@@ -1,0 +1,41 @@
+test_blur_small (test_plugin.Tests.test_blur_small) ... ok
+test_chunked (test_plugin.Tests.test_chunked) ... ok
+test_mask_editor_empty (test_plugin.Tests.test_mask_editor_empty) ... ok
+test_palette (test_plugin.Tests.test_palette) ... ok
+test_probe_path (test_plugin.Tests.test_probe_path) ... ok
+test_registration (test_plugin.Tests.test_registration) ... ok
+test_render (test_plugin.Tests.test_render) ... ok
+test_track_slots (test_plugin.Tests.test_track_slots) ... ok
+test_calibration_mock (test_scene.SceneTests.test_calibration_mock) ... ok
+test_camera_focal_mismatch (test_scene.SceneTests.test_camera_focal_mismatch) ... ok
+test_compose (test_scene.SceneTests.test_compose) ... ok
+test_depth_range_stable (test_scene.SceneTests.test_depth_range_stable) ... ok
+test_fusion_scale_and_exclusion (test_scene.SceneTests.test_fusion_scale_and_exclusion) ... ok
+test_indices (test_scene.SceneTests.test_indices) ... ok
+test_joint_render_mock (test_scene.SceneTests.test_joint_render_mock) ... ok
+test_mask_dilation (test_scene.SceneTests.test_mask_dilation) ... ok
+test_mesh_and_normals (test_scene.SceneTests.test_mesh_and_normals) ... ok
+test_mesh_depth_edges (test_scene.SceneTests.test_mesh_depth_edges) ... ok
+test_reconstruct_mock (test_scene.SceneTests.test_reconstruct_mock) ... ok
+test_reject_inconsistent_depth (test_scene.SceneTests.test_reject_inconsistent_depth) ... ok
+test_scale_and_bias (test_scene.SceneTests.test_scale_and_bias) ... ok
+test_track_mismatch (test_scene.SceneTests.test_track_mismatch) ... ok
+test_unknown_background (test_scene.SceneTests.test_unknown_background) ... ok
+test_angle_wrap_and_fast_rotation (test_temporal.TemporalTests.test_angle_wrap_and_fast_rotation) ... ok
+test_camera_and_rotation_spike_repair (test_temporal.TemporalTests.test_camera_and_rotation_spike_repair) ... ok
+test_cut_protects_gaps_and_shape (test_temporal.TemporalTests.test_cut_protects_gaps_and_shape) ... ok
+test_gap_same_id_only_and_no_tracker_mutation (test_temporal.TemporalTests.test_gap_same_id_only_and_no_tracker_mutation) ... ok
+test_invalid_pose_treated_as_missing (test_temporal.TemporalTests.test_invalid_pose_treated_as_missing) ... ok
+test_large_jump_and_long_gap_not_filled (test_temporal.TemporalTests.test_large_jump_and_long_gap_not_filled) ... ok
+test_lock_per_id_and_shared_focal (test_temporal.TemporalTests.test_lock_per_id_and_shared_focal) ... ok
+test_manual_cut_and_odd_windows (test_temporal.TemporalTests.test_manual_cut_and_odd_windows) ... ok
+test_rebuild_mesh_and_chunk_batch (test_temporal.TemporalTests.test_rebuild_mesh_and_chunk_batch) ... ok
+test_renderer_consumes_visibility_and_preserves_colors (test_temporal.TemporalTests.test_renderer_consumes_visibility_and_preserves_colors) ... ok
+test_tail_only_when_source_available (test_temporal.TemporalTests.test_tail_only_when_source_available) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.063s
+
+OK
+
+v1.2.0: native MoGe and body rasterizer integrations tested with mocks; no real CUDA inference, UI or model checkpoint test. Fixed-camera 2.5D only. Native API signatures checked against ComfyUI v0.45.0. No upstream core changes.
