@@ -1,4 +1,0 @@
-# torch, numpy, Pillow, aiohttp are supplied by ComfyUI.
-# Prefer the existing OpenCV installation; do not install conflicting variants.
-imageio-ffmpeg>=0.4.9
-av>=12
