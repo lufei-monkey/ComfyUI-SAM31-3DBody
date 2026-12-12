@@ -1,0 +1,1696 @@
+{
+  "id": "20f05117-44ad-40fc-982a-c72a43864ca9",
+  "revision": 0,
+  "last_node_id": 24,
+  "last_link_id": 36,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        40,
+        555
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "models": [
+          {
+            "name": "sam3.1_multiplex_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/sam3.1/resolve/main/checkpoints/sam3.1_multiplex_fp16.safetensors",
+            "directory": "checkpoints"
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "sam3.1_multiplex_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+      },
+      "color": "#223344",
+      "bgcolor": "#2e455a"
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [
+        445,
+        555
+      ],
+      "size": [
+        340,
+        155
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "person"
+      ],
+      "widgets_values_named": {
+        "text": "person"
+      },
+      "color": "#223344",
+      "bgcolor": "#2e455a"
+    },
+    {
+      "id": 4,
+      "type": "SAM3DBody_Loader",
+      "pos": [
+        40,
+        765
+      ],
+      "size": [
+        350,
+        85
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "sam3d_body_model",
+          "type": "SAM3D_BODY_MODEL",
+          "slot_index": 0,
+          "links": [
+            11,
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SAM3DBody_Loader",
+        "models": [
+          {
+            "name": "sam_3d_body_dinov3_bf16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/sam-3d-body/resolve/main/detection/sam_3d_body_dinov3_bf16.safetensors",
+            "directory": "detection"
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "sam_3d_body_dinov3_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_file": "sam_3d_body_dinov3_bf16.safetensors"
+      },
+      "color": "#223344",
+      "bgcolor": "#2e455a"
+    },
+    {
+      "id": 6,
+      "type": "SAM31PGSTrackBody",
+      "pos": [
+        1780,
+        100
+      ],
+      "size": [
+        390,
+        405
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 34
+        },
+        {
+          "name": "sam3d_body_model",
+          "type": "SAM3D_BODY_MODEL",
+          "link": 11
+        },
+        {
+          "name": "sam3_model",
+          "shape": 7,
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "conditioning",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "initial_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "track_data",
+          "shape": 7,
+          "type": "SAM3_TRACK_DATA",
+          "link": 12
+        },
+        {
+          "name": "fov",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fov"
+          },
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pose_data",
+          "type": "MHR_POSE_DATA",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "lufei-monkey/ComfyUI-SAM31-3DBody",
+        "ver": "91b74701faee98c7e71e39f08c917facf70fb6e0",
+        "Node name for S&R": "SAM31PGSTrackBody",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "fov": true
+          },
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0.35,
+        4,
+        1,
+        32,
+        32,
+        true,
+        0
+      ],
+      "widgets_values_named": {
+        "detection_threshold": 0.35,
+        "max_objects": 4,
+        "detect_interval": 1,
+        "chunk_frames": 32,
+        "batch_size": 32,
+        "run_hand_refinement": true,
+        "fov": 0
+      },
+      "color": "#23382d",
+      "bgcolor": "#304c3b"
+    },
+    {
+      "id": 7,
+      "type": "SAM31PGSHumanSceneRender",
+      "pos": [
+        2740,
+        100
+      ],
+      "size": [
+        430,
+        510
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pose_data",
+          "type": "MHR_POSE_DATA",
+          "link": 18
+        },
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "link": 19
+        },
+        {
+          "name": "scene_data",
+          "type": "SAM31_PGS_SCENE",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "combined_white_model",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        },
+        {
+          "name": "combined_color_model",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            22
+          ]
+        },
+        {
+          "name": "id_map",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": [
+            23,
+            25
+          ]
+        },
+        {
+          "name": "person_mask",
+          "type": "MASK",
+          "slot_index": 3,
+          "links": [
+            27
+          ]
+        },
+        {
+          "name": "combined_depth",
+          "type": "IMAGE",
+          "slot_index": 4,
+          "links": [
+            29
+          ]
+        },
+        {
+          "name": "combined_normal",
+          "type": "IMAGE",
+          "slot_index": 5,
+          "links": [
+            30
+          ]
+        },
+        {
+          "name": "id_mapping_json",
+          "type": "STRING",
+          "slot_index": 6,
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "render_report",
+          "type": "STRING",
+          "slot_index": 7,
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "lufei-monkey/ComfyUI-SAM31-3DBody",
+        "ver": "91b74701faee98c7e71e39f08c917facf70fb6e0",
+        "Node name for S&R": "SAM31PGSHumanSceneRender",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "#0000FF, #FF0000, #00FF00, #800080, #00FFFF, #FFFF00",
+        0.5,
+        768,
+        "auto",
+        1,
+        0.03,
+        true,
+        "cpu",
+        "mask_guard",
+        ""
+      ],
+      "widgets_values_named": {
+        "color_hex_list": "#0000FF, #FF0000, #00FF00, #800080, #00FFFF, #FFFF00",
+        "tint_strength": 0.5,
+        "render_long_side": 768,
+        "scale_mode": "auto",
+        "manual_body_scale": 1,
+        "occlusion_bias": 0.03,
+        "output_geometry": true,
+        "output_device": "cpu",
+        "overlap_mode": "mask_guard",
+        "front_order": ""
+      }
+    },
+    {
+      "id": 8,
+      "type": "SAM31PGSIDToMask",
+      "pos": [
+        2891.707287916056,
+        1660.8066332105027
+      ],
+      "size": [
+        395,
+        155
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "id_map",
+          "type": "IMAGE",
+          "link": 23
+        },
+        {
+          "name": "id_mapping_json",
+          "type": "STRING",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "name": "mask_image",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "lufei-monkey/ComfyUI-SAM31-3DBody",
+        "ver": "91b74701faee98c7e71e39f08c917facf70fb6e0",
+        "Node name for S&R": "SAM31PGSIDToMask",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "0",
+        0.002
+      ],
+      "widgets_values_named": {
+        "object_indices": "0",
+        "tolerance": 0.002
+      },
+      "color": "#352c46",
+      "bgcolor": "#46375b"
+    },
+    {
+      "id": 9,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        3250,
+        100
+      ],
+      "size": [
+        340,
+        533
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 21
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "slot_index": 0,
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_VideoCombine",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "SAM31_Stable/white",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      },
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "SAM31_Stable/white",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      },
+      "color": "#352c46",
+      "bgcolor": "#46375b"
+    },
+    {
+      "id": 10,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        3650,
+        100
+      ],
+      "size": [
+        340,
+        533
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 36
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "slot_index": 0,
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_VideoCombine",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "SAM31_Stable/color",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      },
+      "widgets_values_named": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "SAM31_Stable/color",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 16,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true
+      },
+      "color": "#352c46",
+      "bgcolor": "#46375b"
+    },
+    {
+      "id": 11,
+      "type": "SaveImage",
+      "pos": [
+        3401.707287916056,
+        1520.8066332105027
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "SAM31_PGS_Scene/id_map/ID"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SAM31_PGS_Scene/id_map/ID"
+      },
+      "color": "#352c46",
+      "bgcolor": "#46375b"
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [
+        3801.707287916056,
+        1520.8066332105027
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "SAM31_PGS_Scene/person_0/Mask"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SAM31_PGS_Scene/person_0/Mask"
+      },
+      "color": "#352c46",
+      "bgcolor": "#46375b"
+    },
+    {
+      "id": 13,
+      "type": "MaskToImage",
+      "pos": [
+        2891.707287916056,
+        1920.8066332105027
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "MaskToImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "color": "#352c46",
+      "bgcolor": "#46375b"
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": [
+        3401.707287916056,
+        1920.8066332105027
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "SAM31_PGS_Scene/person_mask/Mask"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SAM31_PGS_Scene/person_mask/Mask"
+      },
+      "color": "#352c46",
+      "bgcolor": "#46375b"
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [
+        3250,
+        1240
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "SAM31_PGS_Scene/combined_depth/Depth"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SAM31_PGS_Scene/combined_depth/Depth"
+      },
+      "color": "#333333",
+      "bgcolor": "#494949"
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "pos": [
+        3650,
+        1240
+      ],
+      "size": [
+        340,
+        150
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "SAM31_PGS_Scene/combined_normal/Normal"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SAM31_PGS_Scene/combined_normal/Normal"
+      },
+      "color": "#333333",
+      "bgcolor": "#494949"
+    },
+    {
+      "id": 18,
+      "type": "Note",
+      "pos": [
+        40,
+        1000
+      ],
+      "size": [
+        1100,
+        520
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "固定镜头专用 v1.2.0。先加载同一镜头的前5秒（24fps、等比768），不要混合转场/推拉摇移。\nSAM3 Video Track只运行一次，按实际人数调整max_objects；Scene Reconstruction使用相同track_data移除人物，输出固定场景深度、网格与垂直fov；fov已连接Chunked Predict。不要断开该线。\n原始track_data同时送入预测、稳定器及联合渲染；稳定器无需额外Smooth。联合渲染auto尺度会根据可见人物深度自动对齐，失败时需确认追踪和FOV，或手工校准manual_body_scale。\nscene_model是单张固定白模背景；combined_white_model和combined_color_model为完整视频。ID仅表示可见人物，必须PNG无损保存；深度和法线默认停用，开启render的output_geometry并启用对应SaveImage。\n没有被镜头观察到的背景几何保持黑色/未知；可接入同机位、同分辨率的无人背景图片补充。场景重建不是完整360度房间，也不支持移动相机或GLB导入。\n固定镜头运动检测是启发式，低纹理会记录unknown。明显镜头移动时先切分镜头，不要直接关闭检测。\n输出目录SAM31_PGS_Scene。若修改输入FPS，两个VideoCombine同步修改。先检查白模、ID、遮挡及日志，再接H3/SolarRenderer。\n\n四人近距离接触防抖初测配置：SAM3 Video Track 和 Chunked Predict 的 max_objects 设为4（后者复用外部追踪时不重新检测）；pose_strength=0.95, pose_window=11, camera_strength=0.95, camera_window=13, rotation_threshold=60°。保持联合渲染 occlusion_bias=0.03，先隔离人体抖动，再按需对比0.06或0.08。参数为建议初测值，可能损失快速动作细节。"
+      ],
+      "widgets_values_named": {
+        "text": "固定镜头专用 v1.2.0。先加载同一镜头的前5秒（24fps、等比768），不要混合转场/推拉摇移。\nSAM3 Video Track只运行一次，按实际人数调整max_objects；Scene Reconstruction使用相同track_data移除人物，输出固定场景深度、网格与垂直fov；fov已连接Chunked Predict。不要断开该线。\n原始track_data同时送入预测、稳定器及联合渲染；稳定器无需额外Smooth。联合渲染auto尺度会根据可见人物深度自动对齐，失败时需确认追踪和FOV，或手工校准manual_body_scale。\nscene_model是单张固定白模背景；combined_white_model和combined_color_model为完整视频。ID仅表示可见人物，必须PNG无损保存；深度和法线默认停用，开启render的output_geometry并启用对应SaveImage。\n没有被镜头观察到的背景几何保持黑色/未知；可接入同机位、同分辨率的无人背景图片补充。场景重建不是完整360度房间，也不支持移动相机或GLB导入。\n固定镜头运动检测是启发式，低纹理会记录unknown。明显镜头移动时先切分镜头，不要直接关闭检测。\n输出目录SAM31_PGS_Scene。若修改输入FPS，两个VideoCombine同步修改。先检查白模、ID、遮挡及日志，再接H3/SolarRenderer。\n\n四人近距离接触防抖初测配置：SAM3 Video Track 和 Chunked Predict 的 max_objects 设为4（后者复用外部追踪时不重新检测）；pose_strength=0.95, pose_window=11, camera_strength=0.95, camera_window=13, rotation_threshold=60°。保持联合渲染 occlusion_bias=0.03，先隔离人体抖动，再按需对比0.06或0.08。参数为建议初测值，可能损失快速动作细节。"
+      },
+      "color": "#333333",
+      "bgcolor": "#494949"
+    },
+    {
+      "id": 19,
+      "type": "SAM31PGSTemporalStabilizer",
+      "pos": [
+        2240,
+        100
+      ],
+      "size": [
+        430,
+        704
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pose_data",
+          "type": "MHR_POSE_DATA",
+          "link": 14
+        },
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "link": 15
+        },
+        {
+          "name": "sam3d_body_model",
+          "type": "SAM3D_BODY_MODEL",
+          "link": 16
+        },
+        {
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pose_data",
+          "type": "MHR_POSE_DATA",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "stability_report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "lufei-monkey/ComfyUI-SAM31-3DBody",
+        "ver": "91b74701faee98c7e71e39f08c917facf70fb6e0",
+        "Node name for S&R": "SAM31PGSTemporalStabilizer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0.95,
+        11,
+        0.95,
+        13,
+        true,
+        true,
+        true,
+        3,
+        1,
+        true,
+        60,
+        0.32,
+        "",
+        32,
+        "stable"
+      ],
+      "widgets_values_named": {
+        "pose_strength": 0.95,
+        "pose_window": 11,
+        "camera_strength": 0.95,
+        "camera_window": 13,
+        "lock_body_shape": true,
+        "lock_body_scale": true,
+        "lock_focal_length": true,
+        "max_missing_frames": 3,
+        "repair_tail_frames": 1,
+        "repair_outliers": true,
+        "rotation_threshold": 60,
+        "scene_cut_threshold": 0.32,
+        "cut_frames": "",
+        "rebuild_batch_size": 32,
+        "motion_filter": "stable"
+      },
+      "color": "#23382d",
+      "bgcolor": "#304c3b",
+      "title": "彩模与白模共用 · 动作稳定器"
+    },
+    {
+      "id": 20,
+      "type": "SAM3_VideoTrack",
+      "pos": [
+        850,
+        100
+      ],
+      "size": [
+        380,
+        270
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 31
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "initial_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "conditioning",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "slot_index": 0,
+          "links": [
+            7,
+            12,
+            15,
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SAM3_VideoTrack",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        0.35,
+        4,
+        1
+      ],
+      "widgets_values_named": {
+        "detection_threshold": 0.35,
+        "max_objects": 4,
+        "detect_interval": 1
+      }
+    },
+    {
+      "id": 21,
+      "type": "LoadMoGeModel",
+      "pos": [
+        445,
+        765
+      ],
+      "size": [
+        355,
+        85
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MOGE_MODEL",
+          "type": "MOGE_MODEL",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "LoadMoGeModel",
+        "models": [
+          {
+            "name": "moge_3_vitg_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_3_vitg_fp16.safetensors",
+            "directory": "geometry_estimation"
+          }
+        ],
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "moge_3_vitg_fp16.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "moge_3_vitg_fp16.safetensors"
+      }
+    },
+    {
+      "id": 22,
+      "type": "SAM31PGSSceneReconstruction",
+      "pos": [
+        1300,
+        100
+      ],
+      "size": [
+        415,
+        580
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 33
+        },
+        {
+          "name": "track_data",
+          "type": "SAM3_TRACK_DATA",
+          "link": 7
+        },
+        {
+          "name": "moge_model",
+          "type": "MOGE_MODEL",
+          "link": 8
+        },
+        {
+          "name": "clean_background",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scene_data",
+          "type": "SAM31_PGS_SCENE",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "scene_model",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "scene_mesh",
+          "type": "MESH",
+          "slot_index": 2,
+          "links": null
+        },
+        {
+          "name": "fov",
+          "type": "FLOAT",
+          "slot_index": 3,
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "scene_report",
+          "type": "STRING",
+          "slot_index": 4,
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "lufei-monkey/ComfyUI-SAM31-3DBody",
+        "ver": "91b74701faee98c7e71e39f08c917facf70fb6e0",
+        "Node name for S&R": "SAM31PGSSceneReconstruction",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        768,
+        12,
+        16,
+        7,
+        2,
+        0,
+        5,
+        1,
+        0.18,
+        0.02,
+        2,
+        0.06,
+        0.72
+      ],
+      "widgets_values_named": {
+        "scene_long_side": 768,
+        "keyframe_interval": 12,
+        "max_keyframes": 16,
+        "resolution_level": 7,
+        "refine_steps": 2,
+        "fov_x_degrees": 0,
+        "mask_expand": 5,
+        "min_observations": 1,
+        "max_depth_residual": 0.18,
+        "camera_motion_limit": 0.02,
+        "mesh_stride": 2,
+        "mesh_edge_threshold": 0.06,
+        "scene_gray": 0.72
+      }
+    },
+    {
+      "id": 23,
+      "type": "SaveImage",
+      "pos": [
+        2396.1330696135415,
+        1292.9649609813364
+      ],
+      "size": [
+        400,
+        310
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "SAM31_PGS_Scene/scene_model/Scene"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "SAM31_PGS_Scene/scene_model/Scene"
+      }
+    },
+    {
+      "id": 24,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        252.14414703440247,
+        -257.1647918024051
+      ],
+      "size": [
+        260.4306640625,
+        463.2494262695312
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            31,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            36
+          ]
+        },
+        {
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4d907bee61e92c2e65af3bd6383a4e4d356126d1",
+        "Node name for S&R": "VHS_LoadVideo",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": {
+        "video": "AnimateDiff_00361-audio.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image"
+      },
+      "widgets_values_named": {
+        "video": "AnimateDiff_00361-audio.mp4",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "choose video to upload": "image"
+      }
+    }
+  ],
+  "links": [
+    [
+      2,
+      2,
+      0,
+      20,
+      1,
+      "MODEL"
+    ],
+    [
+      3,
+      2,
+      1,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      3,
+      0,
+      20,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      7,
+      20,
+      0,
+      22,
+      1,
+      "SAM3_TRACK_DATA"
+    ],
+    [
+      8,
+      21,
+      0,
+      22,
+      2,
+      "MOGE_MODEL"
+    ],
+    [
+      9,
+      22,
+      1,
+      23,
+      0,
+      "IMAGE"
+    ],
+    [
+      11,
+      4,
+      0,
+      6,
+      1,
+      "SAM3D_BODY_MODEL"
+    ],
+    [
+      14,
+      6,
+      0,
+      19,
+      0,
+      "MHR_POSE_DATA"
+    ],
+    [
+      15,
+      20,
+      0,
+      19,
+      1,
+      "SAM3_TRACK_DATA"
+    ],
+    [
+      16,
+      4,
+      0,
+      19,
+      2,
+      "SAM3D_BODY_MODEL"
+    ],
+    [
+      18,
+      19,
+      0,
+      7,
+      0,
+      "MHR_POSE_DATA"
+    ],
+    [
+      19,
+      20,
+      0,
+      7,
+      1,
+      "SAM3_TRACK_DATA"
+    ],
+    [
+      20,
+      22,
+      0,
+      7,
+      2,
+      "SAM31_PGS_SCENE"
+    ],
+    [
+      21,
+      7,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      7,
+      1,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      7,
+      2,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      7,
+      6,
+      8,
+      1,
+      "STRING"
+    ],
+    [
+      25,
+      7,
+      2,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      8,
+      1,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      7,
+      3,
+      13,
+      0,
+      "MASK"
+    ],
+    [
+      28,
+      13,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      29,
+      7,
+      4,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      7,
+      5,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      20,
+      0,
+      6,
+      5,
+      "SAM3_TRACK_DATA"
+    ],
+    [
+      31,
+      24,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      33,
+      24,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      34,
+      24,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      35,
+      24,
+      0,
+      19,
+      3,
+      "IMAGE"
+    ],
+    [
+      36,
+      24,
+      2,
+      10,
+      1,
+      "AUDIO"
+    ],
+    [
+      13,
+      22,
+      3,
+      6,
+      6,
+      "FLOAT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5445000000000008,
+      "offset": [
+        -1499.130075295427,
+        576.0304592730399
+      ]
+    },
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "extensions": {
+    "seed_widgets": {},
+    "widget_idx_map": {}
+  },
+  "version": 0.4,
+  "seed_widgets": {},
+  "widget_idx_map": {}
+}
